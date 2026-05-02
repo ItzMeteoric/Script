@@ -1,0 +1,526 @@
+--[[ 💫ItzMeteoric💫 | 🌌PR1VAT3 SCR1PT🌌 ]]--
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+
+local colors = {
+    LightBlue = Color3.fromRGB(173, 216, 255),
+    SkyBlue = Color3.fromRGB(135, 206, 235),
+    DarkBlue = Color3.fromRGB(25, 40, 70),
+    DeepBlue = Color3.fromRGB(15, 25, 45),
+    White = Color3.fromRGB(255, 255, 255),
+    Text = Color3.fromRGB(200, 225, 255),
+    Accent = Color3.fromRGB(100, 180, 255),
+    PurpleAccent = Color3.fromRGB(160, 120, 255),
+}
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MeteoriczGUI"
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- INTRO
+local IntroFrame = Instance.new("Frame")
+IntroFrame.Size = UDim2.new(1, 0, 1, 0)
+IntroFrame.Position = UDim2.new(0, 0, 0, 0)
+IntroFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+IntroFrame.BackgroundTransparency = 0.3
+IntroFrame.BorderSizePixel = 0
+IntroFrame.ZIndex = 10
+IntroFrame.Parent = ScreenGui
+
+local IntroText = Instance.new("TextLabel")
+IntroText.Size = UDim2.new(1, 0, 0, 60)
+IntroText.Position = UDim2.new(0, 0, 0.5, -30)
+IntroText.BackgroundTransparency = 1
+IntroText.Text = "🌌💫|ItzMeteoric|💫🌌"
+IntroText.TextColor3 = Color3.fromRGB(255, 255, 255)
+IntroText.Font = Enum.Font.GothamBold
+IntroText.TextSize = isMobile and 22 or 30
+IntroText.TextStrokeTransparency = 0.5
+IntroText.TextStrokeColor3 = colors.SkyBlue
+IntroText.ZIndex = 10
+IntroText.Parent = IntroFrame
+
+local IntroSub = Instance.new("TextLabel")
+IntroSub.Size = UDim2.new(1, 0, 0, 24)
+IntroSub.Position = UDim2.new(0, 0, 0.55, 0)
+IntroSub.BackgroundTransparency = 1
+IntroSub.Text = "PR1VAT3 SCR1PT"
+IntroSub.TextColor3 = colors.LightBlue
+IntroSub.Font = Enum.Font.Gotham
+IntroSub.TextSize = isMobile and 12 or 14
+IntroSub.ZIndex = 10
+IntroSub.Parent = IntroFrame
+
+task.wait(2.5)
+
+local fadeOut = TweenService:Create(IntroFrame, TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundTransparency = 1})
+fadeOut:Play()
+local fadeText = TweenService:Create(IntroText, TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency = 1})
+fadeText:Play()
+local fadeSub = TweenService:Create(IntroSub, TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency = 1})
+fadeSub:Play()
+fadeOut.Completed:Connect(function() IntroFrame:Destroy() end)
+
+-- MAIN WINDOW
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 310, 0, isMobile and 520 or 600)
+MainFrame.Position = UDim2.new(0.01, 0, 0.08, 0)
+MainFrame.BackgroundColor3 = colors.DarkBlue
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 14)
+MainCorner.Parent = MainFrame
+
+-- BACKGROUND
+local BackgroundImage = Instance.new("ImageLabel")
+BackgroundImage.Size = UDim2.new(1, 0, 1, 0)
+BackgroundImage.Position = UDim2.new(0, 0, 0, 0)
+BackgroundImage.BackgroundTransparency = 1
+BackgroundImage.Image = "rbxassetid://11761637789"
+BackgroundImage.ScaleType = Enum.ScaleType.Crop
+BackgroundImage.ZIndex = 0
+BackgroundImage.Parent = MainFrame
+local BGCorner = Instance.new("UICorner")
+BGCorner.CornerRadius = UDim.new(0, 14)
+BGCorner.Parent = BackgroundImage
+
+local DarkOverlay = Instance.new("Frame")
+DarkOverlay.Size = UDim2.new(1, 0, 1, 0)
+DarkOverlay.Position = UDim2.new(0, 0, 0, 0)
+DarkOverlay.BackgroundColor3 = colors.DeepBlue
+DarkOverlay.BackgroundTransparency = 0.55
+DarkOverlay.BorderSizePixel = 0
+DarkOverlay.ZIndex = 1
+DarkOverlay.Parent = MainFrame
+local OverlayCorner = Instance.new("UICorner")
+OverlayCorner.CornerRadius = UDim.new(0, 14)
+OverlayCorner.Parent = DarkOverlay
+
+-- TITLE BAR
+local TitleBar = Instance.new("Frame")
+TitleBar.Size = UDim2.new(1, 0, 0, 38)
+TitleBar.Position = UDim2.new(0, 0, 0, 0)
+TitleBar.BackgroundColor3 = colors.DeepBlue
+TitleBar.BackgroundTransparency = 0.5
+TitleBar.BorderSizePixel = 0
+TitleBar.ZIndex = 2
+TitleBar.Parent = MainFrame
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 14)
+TitleCorner.Parent = TitleBar
+
+local TitleText = Instance.new("TextLabel")
+TitleText.Size = UDim2.new(1, -60, 1, 0)
+TitleText.Position = UDim2.new(0, 10, 0, 0)
+TitleText.BackgroundTransparency = 1
+TitleText.Text = "💫ItzMeteoric💫 | 🌌PR1VAT3 SCR1PT🌌"
+TitleText.TextColor3 = colors.White
+TitleText.Font = Enum.Font.GothamBold
+TitleText.TextSize = isMobile and 10 or 12
+TitleText.TextXAlignment = Enum.TextXAlignment.Left
+TitleText.ZIndex = 2
+TitleText.Parent = TitleBar
+
+local CloudIcon = Instance.new("TextLabel")
+CloudIcon.Size = UDim2.new(0, 26, 0, 26)
+CloudIcon.Position = UDim2.new(1, -60, 0, 6)
+CloudIcon.BackgroundTransparency = 1
+CloudIcon.Text = "🌌"
+CloudIcon.TextSize = 18
+CloudIcon.ZIndex = 2
+CloudIcon.Parent = TitleBar
+
+local CloseButton = Instance.new("TextButton")
+CloseButton.Size = UDim2.new(0, 28, 0, 28)
+CloseButton.Position = UDim2.new(1, -32, 0, 5)
+CloseButton.BackgroundColor3 = colors.SkyBlue
+CloseButton.Text = "✕"
+CloseButton.TextColor3 = colors.White
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.TextSize = 16
+CloseButton.BorderSizePixel = 0
+CloseButton.AutoButtonColor = true
+CloseButton.ZIndex = 2
+CloseButton.Parent = TitleBar
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 14)
+CloseCorner.Parent = CloseButton
+
+-- SUBTITLE
+local SubtitleFrame = Instance.new("Frame")
+SubtitleFrame.Size = UDim2.new(1, 0, 0, 24)
+SubtitleFrame.Position = UDim2.new(0, 0, 0, 38)
+SubtitleFrame.BackgroundColor3 = colors.SkyBlue
+SubtitleFrame.BackgroundTransparency = 0.8
+SubtitleFrame.BorderSizePixel = 0
+SubtitleFrame.ZIndex = 2
+SubtitleFrame.Parent = MainFrame
+
+local SubtitleText = Instance.new("TextLabel")
+SubtitleText.Size = UDim2.new(1, 0, 1, 0)
+SubtitleText.Position = UDim2.new(0, 14, 0, 0)
+SubtitleText.BackgroundTransparency = 1
+SubtitleText.Text = "🌌  meteoricz on t0p  🌌"
+SubtitleText.TextColor3 = colors.Text
+SubtitleText.Font = Enum.Font.Gotham
+SubtitleText.TextSize = 11
+SubtitleText.TextXAlignment = Enum.TextXAlignment.Left
+SubtitleText.ZIndex = 2
+SubtitleText.Parent = SubtitleFrame
+
+-- CONTENT
+local ContentFrame = Instance.new("ScrollingFrame")
+ContentFrame.Size = UDim2.new(1, -12, 1, -72)
+ContentFrame.Position = UDim2.new(0, 6, 0, 66)
+ContentFrame.BackgroundColor3 = colors.DeepBlue
+ContentFrame.BackgroundTransparency = 0.5
+ContentFrame.BorderSizePixel = 0
+ContentFrame.ScrollBarThickness = 4
+ContentFrame.ScrollBarImageColor3 = colors.SkyBlue
+ContentFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+ContentFrame.ZIndex = 2
+ContentFrame.Parent = MainFrame
+local ContentCorner = Instance.new("UICorner")
+ContentCorner.CornerRadius = UDim.new(0, 10)
+ContentCorner.Parent = ContentFrame
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Padding = UDim.new(0, 6)
+UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout.Parent = ContentFrame
+
+local TopPadding = Instance.new("Frame")
+TopPadding.Size = UDim2.new(1, 0, 0, 8)
+TopPadding.BackgroundTransparency = 1
+TopPadding.Parent = ContentFrame
+-- GRAVITY
+local gravityOn = false
+local defaultJumpPower = 50
+
+local GravityButton = Instance.new("TextButton")
+GravityButton.Size = UDim2.new(1, -20, 0, isMobile and 48 or 44)
+GravityButton.BackgroundColor3 = colors.PurpleAccent
+GravityButton.Text = "🌌 L0W-GRAVITY: OFF 🌌"
+GravityButton.TextColor3 = colors.White
+GravityButton.Font = Enum.Font.GothamBold
+GravityButton.TextSize = isMobile and 14 or 15
+GravityButton.BorderSizePixel = 0
+GravityButton.AutoButtonColor = true
+GravityButton.ZIndex = 3
+GravityButton.Parent = ContentFrame
+local GravityCorner = Instance.new("UICorner")
+GravityCorner.CornerRadius = UDim.new(0, 12)
+GravityCorner.Parent = GravityButton
+
+local function toggleGravity()
+    gravityOn = not gravityOn
+    local c = player.Character
+    local h = c and c:FindFirstChild("Humanoid")
+    if gravityOn then
+        Workspace.Gravity = 30
+        if h then
+            defaultJumpPower = h.JumpPower
+            h.JumpPower = 35
+        end
+    else
+        Workspace.Gravity = 196.2
+        if h then h.JumpPower = defaultJumpPower end
+    end
+    GravityButton.Text = gravityOn and "🌌 L0W-GRAVITY: ON 🌌" or "🌌 L0W-GRAVITY: OFF 🌌"
+    GravityButton.BackgroundColor3 = gravityOn and Color3.fromRGB(200, 100, 255) or colors.PurpleAccent
+end
+GravityButton.MouseButton1Click:Connect(toggleGravity)
+player.CharacterAdded:Connect(function(c)
+    if gravityOn then c:WaitForChild("Humanoid").JumpPower = 35 end
+end)
+
+-- INFINITE JUMP
+local infiniteJumpOn = false
+local mobileJumpHeld = false
+local pcJumpHeld = false
+local inputBeganConn, inputEndedConn
+
+local InfJumpButton = Instance.new("TextButton")
+InfJumpButton.Size = UDim2.new(1, -20, 0, isMobile and 48 or 44)
+InfJumpButton.BackgroundColor3 = colors.Accent
+InfJumpButton.Text = "⬆️💫INF | JUMP: OFF💫⬆️"
+InfJumpButton.TextColor3 = colors.White
+InfJumpButton.Font = Enum.Font.GothamBold
+InfJumpButton.TextSize = isMobile and 14 or 15
+InfJumpButton.BorderSizePixel = 0
+InfJumpButton.AutoButtonColor = true
+InfJumpButton.ZIndex = 3
+InfJumpButton.Parent = ContentFrame
+local InfJumpCorner = Instance.new("UICorner")
+InfJumpCorner.CornerRadius = UDim.new(0, 12)
+InfJumpCorner.Parent = InfJumpButton
+
+local MobileJumpBtn = Instance.new("TextButton")
+MobileJumpBtn.Size = UDim2.new(0, 80, 0, 80)
+MobileJumpBtn.Position = UDim2.new(0.82, 0, 0.65, 0)
+MobileJumpBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 255)
+MobileJumpBtn.BackgroundTransparency = 0.4
+MobileJumpBtn.Text = "⬆️\nJUMP"
+MobileJumpBtn.TextColor3 = colors.White
+MobileJumpBtn.Font = Enum.Font.GothamBold
+MobileJumpBtn.TextSize = 16
+MobileJumpBtn.BorderSizePixel = 0
+MobileJumpBtn.Visible = false
+MobileJumpBtn.ZIndex = 99
+MobileJumpBtn.Parent = ScreenGui
+local MobileJumpCorner = Instance.new("UICorner")
+MobileJumpCorner.CornerRadius = UDim.new(1, 0)
+MobileJumpCorner.Parent = MobileJumpBtn
+
+local function doJump()
+    local c = player.Character
+    local h = c and c:FindFirstChild("Humanoid")
+    if h then h:ChangeState(Enum.HumanoidStateType.Jumping) end
+end
+
+MobileJumpBtn.TouchTap:Connect(doJump)
+MobileJumpBtn.TouchLongPress:Connect(function()
+    mobileJumpHeld = true
+    while mobileJumpHeld and infiniteJumpOn do doJump() task.wait(0.08) end
+end)
+MobileJumpBtn.TouchEnded:Connect(function() mobileJumpHeld = false end)
+MobileJumpBtn.MouseButton1Down:Connect(function()
+    mobileJumpHeld = true
+    while mobileJumpHeld and infiniteJumpOn do doJump() task.wait(0.08) end
+end)
+MobileJumpBtn.MouseButton1Up:Connect(function() mobileJumpHeld = false end)
+
+local function setupPCJump()
+    if inputBeganConn then inputBeganConn:Disconnect() end
+    if inputEndedConn then inputEndedConn:Disconnect() end
+    inputBeganConn = UserInputService.InputBegan:Connect(function(i, g)
+        if i.KeyCode == Enum.KeyCode.Space and infiniteJumpOn then
+            pcJumpHeld = true
+            doJump()
+            while pcJumpHeld and infiniteJumpOn do doJump() task.wait(0.08) end
+        end
+    end)
+    inputEndedConn = UserInputService.InputEnded:Connect(function(i)
+        if i.KeyCode == Enum.KeyCode.Space then pcJumpHeld = false end
+    end)
+end
+
+local function cleanupPCJump()
+    pcJumpHeld = false
+    if inputBeganConn then inputBeganConn:Disconnect() end
+    if inputEndedConn then inputEndedConn:Disconnect() end
+end
+
+local function toggleInfiniteJump()
+    infiniteJumpOn = not infiniteJumpOn
+    if infiniteJumpOn then
+        MobileJumpBtn.Visible = true
+        setupPCJump()
+    else
+        MobileJumpBtn.Visible = false
+        mobileJumpHeld = false
+        cleanupPCJump()
+    end
+    InfJumpButton.Text = infiniteJumpOn and "⬆️💫INF | JUMP: ON💫⬆️" or "⬆️💫INF | JUMP: OFF💫⬆️"
+    InfJumpButton.BackgroundColor3 = infiniteJumpOn and Color3.fromRGB(50, 200, 255) or colors.Accent
+end
+InfJumpButton.MouseButton1Click:Connect(toggleInfiniteJump)
+player.CharacterAdded:Connect(function() mobileJumpHeld = false pcJumpHeld = false end)
+
+-- WALK SPEED
+local currentSpeed = 16
+
+local SpeedFrame = Instance.new("Frame")
+SpeedFrame.Size = UDim2.new(1, -20, 0, isMobile and 130 or 120)
+SpeedFrame.BackgroundTransparency = 1
+SpeedFrame.BorderSizePixel = 0
+SpeedFrame.ZIndex = 3
+SpeedFrame.Parent = ContentFrame
+
+local SpeedLabel = Instance.new("TextLabel")
+SpeedLabel.Size = UDim2.new(1, 0, 0, 20)
+SpeedLabel.BackgroundTransparency = 1
+SpeedLabel.Text = "🏃 SPEED: Normal (16)"
+SpeedLabel.TextColor3 = colors.White
+SpeedLabel.Font = Enum.Font.GothamBold
+SpeedLabel.TextSize = isMobile and 12 or 13
+SpeedLabel.ZIndex = 3
+SpeedLabel.Parent = SpeedFrame
+
+local function setSpeed(s, l)
+    currentSpeed = math.clamp(s, 1, 500)
+    SpeedLabel.Text = "🏃 SPEED: " .. l
+    local c = player.Character
+    local h = c and c:FindFirstChild("Humanoid")
+    if h then h.WalkSpeed = currentSpeed end
+end
+
+local SpeedRow1 = Instance.new("Frame")
+SpeedRow1.Size = UDim2.new(1, 0, 0, isMobile and 28 or 24)
+SpeedRow1.BackgroundTransparency = 1
+SpeedRow1.ZIndex = 3
+SpeedRow1.Parent = SpeedFrame
+
+local r1 = {
+    {"Normal", 16, Color3.fromRGB(50, 180, 100)},
+    {"20", 20, Color3.fromRGB(60, 170, 110)},
+    {"30", 30, Color3.fromRGB(70, 160, 120)},
+    {"40", 40, Color3.fromRGB(100, 150, 80)},
+    {"50", 50, Color3.fromRGB(220, 160, 40)},
+}
+for i, d in ipairs(r1) do
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0, 50, 1, 0)
+    b.Position = UDim2.new(0, (i-1)*54, 0, 0)
+    b.BackgroundColor3 = d[3]
+    b.Text = d[1]
+    b.TextColor3 = colors.White
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 11
+    b.BorderSizePixel = 0
+    b.AutoButtonColor = true
+    b.ZIndex = 3
+    b.Parent = SpeedRow1
+    local cr = Instance.new("UICorner")
+    cr.CornerRadius = UDim.new(0, 6)
+    cr.Parent = b
+    b.MouseButton1Click:Connect(function() setSpeed(d[2], d[1].." ("..d[2]..")") end)
+end
+
+local SpeedRow2 = Instance.new("Frame")
+SpeedRow2.Size = UDim2.new(1, 0, 0, isMobile and 28 or 24)
+SpeedRow2.Position = UDim2.new(0, 0, 0, isMobile and 32 or 28)
+SpeedRow2.BackgroundTransparency = 1
+SpeedRow2.ZIndex = 3
+SpeedRow2.Parent = SpeedFrame
+
+local r2 = {
+    {"60", 60, Color3.fromRGB(230, 130, 40)},
+    {"70", 70, Color3.fromRGB(230, 100, 40)},
+    {"80", 80, Color3.fromRGB(220, 70, 40)},
+    {"90", 90, Color3.fromRGB(210, 50, 40)},
+    {"100", 100, Color3.fromRGB(200, 40, 40)},
+}
+for i, d in ipairs(r2) do
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0, 50, 1, 0)
+    b.Position = UDim2.new(0, (i-1)*54, 0, 0)
+    b.BackgroundColor3 = d[3]
+    b.Text = d[1]
+    b.TextColor3 = colors.White
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 11
+    b.BorderSizePixel = 0
+    b.AutoButtonColor = true
+    b.ZIndex = 3
+    b.Parent = SpeedRow2
+    local cr = Instance.new("UICorner")
+    cr.CornerRadius = UDim.new(0, 6)
+    cr.Parent = b
+    b.MouseButton1Click:Connect(function() setSpeed(d[2], d[1].." ("..d[2]..")") end)
+end
+
+local CustomInput = Instance.new("TextBox")
+CustomInput.Size = UDim2.new(1, 0, 0, isMobile and 32 or 28)
+CustomInput.Position = UDim2.new(0, 0, 0, isMobile and 66 or 60)
+CustomInput.BackgroundColor3 = Color3.fromRGB(40, 40, 55)
+CustomInput.BorderSizePixel = 0
+CustomInput.Text = ""
+CustomInput.TextColor3 = colors.White
+CustomInput.Font = Enum.Font.GothamBold
+CustomInput.TextSize = 12
+CustomInput.PlaceholderText = "Custom speed..."
+CustomInput.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+CustomInput.ZIndex = 3
+CustomInput.Parent = SpeedFrame
+local CustomCorner = Instance.new("UICorner")
+CustomCorner.CornerRadius = UDim.new(0, 8)
+CustomCorner.Parent = CustomInput
+CustomInput.FocusLost:Connect(function()
+    local n = tonumber(CustomInput.Text)
+    if n then setSpeed(n, "Custom ("..n..")") end
+    CustomInput.Text = ""
+end)
+player.CharacterAdded:Connect(function(c) c:WaitForChild("Humanoid").WalkSpeed = currentSpeed end)
+
+-- CANVAS
+GravityButton:GetPropertyChangedSignal("AbsolutePosition"):Connect(function() ContentFrame.CanvasSize = UDim2.new(0,0,0,UIListLayout.AbsoluteContentSize.Y+10) end)
+InfJumpButton:GetPropertyChangedSignal("AbsolutePosition"):Connect(function() ContentFrame.CanvasSize = UDim2.new(0,0,0,UIListLayout.AbsoluteContentSize.Y+10) end)
+SpeedFrame:GetPropertyChangedSignal("AbsolutePosition"):Connect(function() ContentFrame.CanvasSize = UDim2.new(0,0,0,UIListLayout.AbsoluteContentSize.Y+10) end)
+
+-- DECORATIONS
+local function addDot(x, y, s, c)
+    local d = Instance.new("Frame")
+    d.Size = UDim2.new(0, s, 0, s)
+    d.Position = UDim2.new(0, x, 0, y)
+    d.BackgroundColor3 = c
+    d.BorderSizePixel = 0
+    d.BackgroundTransparency = 0.5
+    d.ZIndex = 3
+    d.Parent = MainFrame
+    local co = Instance.new("UICorner")
+    co.CornerRadius = UDim.new(1, 0)
+    co.Parent = d
+end
+addDot(20, 50, 8, colors.SkyBlue)
+addDot(35, 70, 6, colors.LightBlue)
+addDot(280, 45, 10, colors.SkyBlue)
+addDot(260, 75, 5, colors.LightBlue)
+addDot(150, 55, 4, colors.White)
+
+-- FOOTER
+local FooterLabel = Instance.new("TextLabel")
+FooterLabel.Size = UDim2.new(1, 0, 0, 18)
+FooterLabel.Position = UDim2.new(0, 0, 0.96, 0)
+FooterLabel.BackgroundTransparency = 1
+FooterLabel.Text = "🌌  ItzMeteoric  |  PR1VAT3  🌌"
+FooterLabel.TextColor3 = colors.LightBlue
+FooterLabel.Font = Enum.Font.Gotham
+FooterLabel.TextSize = 10
+FooterLabel.TextTransparency = 0.4
+FooterLabel.ZIndex = 2
+FooterLabel.Parent = MainFrame
+
+-- OPEN BUTTON
+local OpenButton = Instance.new("TextButton")
+OpenButton.Size = UDim2.new(0, 38, 0, 38)
+OpenButton.Position = UDim2.new(0.01, 0, 0.08, 0)
+OpenButton.BackgroundColor3 = colors.SkyBlue
+OpenButton.Text = "💫"
+OpenButton.TextColor3 = colors.White
+OpenButton.Font = Enum.Font.GothamBold
+OpenButton.TextSize = 20
+OpenButton.BorderSizePixel = 0
+OpenButton.AutoButtonColor = true
+OpenButton.Visible = false
+OpenButton.Parent = ScreenGui
+local OpenCorner = Instance.new("UICorner")
+OpenCorner.CornerRadius = UDim.new(0, 19)
+OpenCorner.Parent = OpenButton
+
+-- TOGGLE
+CloseButton.MouseButton1Click:Connect(function()
+    MainFrame.Visible = false
+    OpenButton.Visible = true
+end)
+OpenButton.MouseButton1Click:Connect(function()
+    MainFrame.Visible = true
+    OpenButton.Visible = false
+end)
+
+-- CLEANUP
+ScreenGui.Destroying:Connect(function()
+    Workspace.Gravity = 196.2
+    cleanupPCJump()
+end)
+
+print("💫ItzMeteoric💫 | 🌌PR1VAT3 SCR1PT🌌 loaded!")
